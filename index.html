@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e13">
+  <meta name="description" content="Myseum — a little world for flowers, places, memories, and music.">
+  <link rel="icon" href="assets/myseum-mark.svg" type="image/svg+xml">
+  <title>Myseum · A little world for someone special</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('myseum-theme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main id="surprise-screen" class="entry-screen screen-visible">
+    <button class="theme-toggle entry-theme" type="button" aria-label="Switch theme">☼</button>
+    <div class="entry-card">
+      <div class="mini-brand"><img class="brand-mark" src="assets/myseum-mark.svg" alt=""><span>MYSEUM</span></div>
+      <div class="heart-stage heart-stage-small" aria-hidden="true"><svg class="flower-heart" viewBox="0 0 300 280"><defs><radialGradient id="petalGlow"><stop stop-color="#ffe6c4"/><stop offset="1" stop-color="#c74a70"/></radialGradient></defs><path class="heart-outline" d="M150 253C126 228 30 164 30 91 30 32 103 17 150 71 197 17 270 32 270 91c0 73-96 137-120 162Z"/><g class="heart-flowers"><g transform="translate(92 102)"><circle r="13" fill="#f6b3c2"/><path d="M0-22C12-22 12-8 0-5C-12-8-12-22 0-22ZM22 0C22 12 8 12 5 0C8-12 22-12 22 0ZM0 22C-12 22-12 8 0 5C12 8 12 22 0 22ZM-22 0C-22-12-8-12-5 0C-8 12-22 12-22 0Z" fill="url(#petalGlow)"/></g><g transform="translate(208 102)"><circle r="12" fill="#f8d9aa"/><path d="M0-21C11-21 12-7 0-4C-12-7-11-21 0-21ZM21 0C21 11 7 12 4 0C7-12 21-11 21 0ZM0 21C-11 21-12 7 0 4C12 7 11 21 0 21ZM-21 0C-21-11-7-12-4 0C-7 12-21 11-21 0Z" fill="#d9819b"/></g><g transform="translate(150 172)"><circle r="15" fill="#afd4e3"/><path d="M0-29C15-29 16-10 0-6C-16-10-15-29 0-29ZM29 0C29 15 10 16 6 0C10-16 29-15 29 0ZM0 29C-15 29-16 10 0 6C16 10 15 29 0 29ZM-29 0C-29-15-10-16-6 0C-10 16-29 15-29 0Z" fill="#78aeca"/></g></g></svg></div>
+      <p class="eyebrow">A little question first</p>
+      <h1>Are you ready for<br><em>your surprise?</em></h1>
+      <p class="entry-copy">There is a little world waiting on the other side. No rush… but it was made with you in mind.</p>
+      <div class="answer-row"><button class="button button-primary yes-button" id="yes-button" type="button">YES <span>♡</span></button><button class="button button-no" id="no-button" type="button">NO</button></div>
+      <p id="playful-message" class="playful-message" aria-live="polite">I promise it is a sweet surprise.</p>
+      <p id="no-count" class="entry-foot">A personal demo · gathered with care</p>
+    </div>
+    <div class="entry-stars" aria-hidden="true">✦ &nbsp; · &nbsp; ✧ &nbsp; · &nbsp; ✦</div>
+  </main>
+
+  <main id="passcode-screen" class="entry-screen" hidden>
+    <button class="theme-toggle entry-theme" type="button" aria-label="Switch theme">☼</button>
+    <div class="entry-card passcode-card">
+      <button class="back-link" id="back-to-surprise" type="button">← Back</button>
+      <div class="passcode-symbol">✿</div><p class="eyebrow">A small secret</p>
+      <h1>One little word<br><em>opens the door.</em></h1>
+      <p class="entry-copy">Enter the demo passcode to step inside.</p>
+      <form id="passcode-form" class="passcode-form">
+        <label for="passcode-input">Passcode</label>
+        <input id="passcode-input" name="passcode" type="password" autocomplete="off" placeholder="Type the little word" required>
+        <p id="passcode-error" class="form-error" role="alert"></p>
+        <button class="button button-primary button-wide" type="submit">Unlock the surprise <span>♡</span></button>
+      </form>
+      <p class="entry-foot">Demo passcode is listed in the project README.</p>
+    </div>
+  </main>
+
+  <main id="cinematic-screen" class="cinematic-screen" hidden>
+    <button class="theme-toggle entry-theme" type="button" aria-label="Switch theme">☼</button>
+    <div class="cinematic-grain" aria-hidden="true"></div>
+    <img id="flower-heart-image" alt="A pulsing heart formed from thousands of spider lilies, with a blue flower growing inside" decoding="async">
+    <div class="cinematic-copy" id="cinematic-copy"><p class="eyebrow">For the little things</p><h1>5,736 lilies.<br><em>One little heart.</em></h1><p id="heart-status">Planting each flower, one by one…</p><div class="heart-progress"><span id="heart-progress-fill"></span></div><p class="heart-message" id="heart-message" hidden>Somehow, the world feels softer when you're in it.</p><button class="button button-primary" id="enter-gallery" type="button" hidden>Step inside <span>→</span></button></div>
+    <button class="heart-skip" id="skip-heart" type="button">Skip intro</button>
+    <p class="cinematic-caption">A heart that keeps a little light inside.</p>
+  </main>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" data-page="home"><img class="brand-mark" src="assets/myseum-mark.svg" alt=""><span><strong>Myseum</strong><small>a little world to keep</small></span></a>
+      <p class="nav-heading">YOUR SPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item is-active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-page="explore"><span class="nav-icon">⌕</span>Explore</button>
+        <button class="nav-item" data-page="boards"><span class="nav-icon">▤</span>Boards</button>
+        <button class="nav-item" data-page="saved"><span class="nav-icon">♡</span>Saved</button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◉</span>Profile</button>
+      </nav>
+      <div class="sidebar-note"><div class="note-flower">✿</div><p>Collect the things<br>that make you feel.</p><span>Made with a little extra heart.</span></div>
+      <a class="media-manager-link" href="media-manager.html">＋ Add photos &amp; videos</a>
+      <div class="sidebar-bottom"><span class="privacy-dot"></span> YOUR LITTLE WORLD</div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="mobile-brand" data-page="home" aria-label="Home"><img class="brand-mark" src="assets/myseum-mark.svg" alt=""><strong>Myseum</strong></button>
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search memories, places, flowers…" autocomplete="off"></label>
+        <button class="theme-toggle top-theme" type="button" aria-label="Switch theme">☼</button>
+        <button class="profile-chip" data-page="profile"><span class="profile-avatar-mini">M</span><span>Myseum</span></button>
+      </header>
+      <main id="page-content" class="page-content"></main>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="nav-item is-active" data-page="home"><span class="nav-icon">⌂</span><small>Home</small></button>
+        <button class="nav-item" data-page="explore"><span class="nav-icon">⌕</span><small>Explore</small></button>
+        <button class="nav-item" data-page="boards"><span class="nav-icon">▤</span><small>Boards</small></button>
+        <button class="nav-item" data-page="saved"><span class="nav-icon">♡</span><small>Saved</small></button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◉</span><small>Profile</small></button>
+      </nav>
+    </section>
+  </div>
+
+  <div class="modal-wrap" id="pin-modal" hidden>
+    <button class="modal-backdrop" data-close-modal aria-label="Close image details"></button>
+    <article class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="modal-image-wrap"><img id="modal-image" src="" alt=""><video id="modal-video" controls playsinline preload="none" hidden></video></div>
+      <div class="modal-info">
+        <div class="modal-actions"><button class="button button-primary" id="modal-save">♡ Save</button><button class="button button-quiet" id="modal-share">Share ↗</button></div>
+        <p class="eyebrow" id="modal-category"></p><h2 id="modal-title"></h2>
+        <p class="modal-description" id="modal-description"></p>
+        <div class="modal-meta"><span id="modal-date"></span><span id="modal-board"></span></div>
+        <div class="personal-note"><span>PERSONAL NOTE</span><p id="modal-note"></p></div>
+        <section class="music-panel" aria-label="Pin soundtrack">
+          <div class="music-top"><span class="music-label">SOUNDTRACK FOR THIS MEMORY</span><button class="track-next" id="next-track" type="button">Next track ›</button></div>
+          <div class="music-current"><button class="play-button" id="play-track" type="button" aria-label="Play soundtrack">▶</button><div class="track-copy"><strong id="track-title">Quiet Tides</strong><small id="track-subtitle">Original demo music</small></div><span class="track-time" id="track-time">0:00</span></div>
+          <div class="progress-track" id="progress-track"><span id="progress-fill"></span></div>
+          <div id="track-list" class="track-list"></div>
+          <audio id="audio-player" preload="none"></audio>
+        </section>
+        <button id="modal-delete" class="delete-link" type="button">Remove this memory from my view</button>
+      </div>
+    </article>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data/demo-content.js"></script>
+  <script src="data/user-media.js"></script>
+  <script src="flower-heart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
