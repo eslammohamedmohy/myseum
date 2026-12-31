@@ -5,7 +5,7 @@
 window.DEMO_CONTENT = {
   brand: "Myseum",
   recipient: "Someone special",
-  demoPasscode: "ESLAM",
+  demoPasscode: "LOVE",
   defaultSaved: ["rose-window", "blue-hour", "garden-letter"],
   tracks: [
     { id: "quiet-tides", title: "Quiet Tides", artist: "Myseum · original demo", src: "assets/music/quiet-tides.wav" },
